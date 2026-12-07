@@ -1,0 +1,28 @@
+
+name: Ultimate TTS - Python Check
+
+on:
+  push:
+    branches:
+      - mobile-web-foundation
+  pull_request:
+    branches:
+      - mobile-web-foundation
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile launch.py
+          python -m py_compile mobile_entrypoint.py
